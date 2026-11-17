@@ -1,24 +1,19 @@
 <template>
-  <section id="education" class="py-20 md:py-28 bg-[#111113] border-t border-b border-border">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="flex items-center gap-3 mb-3">
-        <span class="h-px w-8 bg-primary" />
-        <span class="font-mono text-xs text-primary tracking-widest uppercase">05 — Education</span>
-      </div>
-      <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-10">Background</h2>
+  <section id="education" class="mx-auto max-w-5xl px-6 pt-16 sm:pt-24">
+    <div class="border-b border-foreground pb-3">
+      <h2 class="text-sm font-semibold">Education</h2>
+    </div>
 
-      <Card class="max-w-2xl">
-        <CardContent class="flex flex-col sm:flex-row items-start gap-6 p-6">
-          <div class="font-mono text-4xl font-extrabold text-primary leading-none flex-shrink-0">'20</div>
-          <div>
-            <h3 class="text-lg font-bold">Bachelor of Informatics</h3>
-            <p class="text-muted-foreground mt-0.5">Universitas Islam Indonesia (UII)</p>
-            <p class="text-sm text-muted-foreground/70 mt-2 leading-relaxed">
-              Concentration in Information Systems — software development, information system architecture, and database systems.
-            </p>
-          </div>
-        </CardContent>
-      </Card>
+    <div class="grid gap-4 border-b py-8 md:grid-cols-[15rem_1fr] md:gap-10">
+      <div>
+        <p class="font-mono text-xs text-muted-foreground">Graduated 2020</p>
+        <h3 class="mt-2 font-semibold">Universitas Islam Indonesia</h3>
+        <p class="text-sm text-muted-foreground">Bachelor of Informatics</p>
+      </div>
+      <p class="max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
+        Concentration in information systems: software development, information system architecture and
+        database systems.
+      </p>
     </div>
   </section>
 </template>

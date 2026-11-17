@@ -21,8 +21,9 @@ export default defineNuxtConfig({
         {
           name: 'description',
           content:
-            'Frontend Developer with 5 years of experience building scalable web applications within the Vue.js ecosystem.',
+            'Arie Arifin, frontend developer in Jakarta. Nuxt and Vue at PT Railink, plus Pulse, KosHub, Procura, DotaMind and Air Bersinergi.',
         },
+        { name: 'theme-color', content: '#f4f2ed' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { charset: 'utf-8' },
       ],
@@ -36,10 +37,14 @@ export default defineNuxtConfig({
         },
         {
           rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap',
+          href: 'https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap',
         },
       ],
     },
+  },
+
+  runtimeConfig: {
+    anthropicApiKey: process.env.ANTHROPIC_API_KEY ?? '',
   },
 
   compatibilityDate: '2025-07-15',

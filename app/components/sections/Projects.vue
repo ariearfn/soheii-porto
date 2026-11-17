@@ -1,94 +1,88 @@
 <script setup lang="ts">
-const projects = [
-  {
-    icon: 'SSO',
-    name: 'SSO Integration Platform',
-    subtitle: 'Enterprise Authentication',
-    desc: 'Built a centralized authentication interface integrating multiple internal services through Single Sign-On, simplifying user access across internal applications.',
-    tags: ['Nuxt.js', 'Auth', 'SSO', 'REST API'],
-    color: 'primary',
-  },
-  {
-    icon: 'POS',
-    name: 'POS Ticketing System',
-    subtitle: 'Multi-branch Transaction Platform',
-    desc: 'Developed front-end interfaces for a web-based point-of-sale system used by multiple branches to manage ticket sales and transactions at scale.',
-    tags: ['Vue.js', 'POS', 'Ticketing', 'Real-time'],
-    color: 'chart-3',
-  },
-  {
-    icon: 'DSH',
-    name: 'Monitoring Dashboard',
-    subtitle: 'Operations Visibility Tool',
-    desc: 'Built an internal dashboard to visualize system metrics and operational data, improving monitoring and issue visibility for internal teams.',
-    tags: ['Nuxt.js', 'Data Viz', 'Dashboard', 'Monitoring'],
-    color: 'chart-5',
-  },
-]
+import { projects, workProjects } from '~/data/projects'
 </script>
 
 <template>
-  <section id="projects" class="py-20 md:py-28 bg-[#111113] border-t border-b border-border">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="flex items-center gap-3 mb-3">
-        <span class="h-px w-8 bg-primary" />
-        <span class="font-mono text-xs text-primary tracking-widest uppercase">03 — Key Projects</span>
+  <section id="work" class="mx-auto max-w-5xl px-6 pb-16 sm:pb-24">
+    <div class="flex items-baseline justify-between border-b border-foreground pb-3">
+      <h2 class="text-sm font-semibold">Selected work</h2>
+      <span class="font-mono text-xs text-muted-foreground">{{ projects.length }} projects</span>
+    </div>
+
+    <ol>
+      <li
+        v-for="(project, i) in projects"
+        :id="project.slug"
+        :key="project.slug"
+        class="grid gap-6 border-b py-10 md:grid-cols-[15rem_1fr] md:gap-10"
+      >
+        <div class="flex flex-col">
+          <span class="font-mono text-xs text-muted-foreground">{{ String(i + 1).padStart(2, '0') }}</span>
+          <div class="mt-2 flex items-center gap-3">
+            <span
+              v-if="project.logo"
+              class="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-lg"
+              :class="project.logo.padded && 'bg-white p-1 ring-1 ring-border'"
+            >
+              <img :src="project.logo.src" alt="" width="32" height="32" class="size-full object-contain">
+            </span>
+            <span
+              v-else
+              aria-hidden="true"
+              class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-secondary text-sm font-semibold"
+            >
+              {{ project.name.charAt(0) }}
+            </span>
+            <h3 class="text-2xl font-semibold tracking-tight">{{ project.name }}</h3>
+          </div>
+          <p class="mt-1 text-sm text-muted-foreground">{{ project.kind }}</p>
+
+          <div class="mt-4 flex flex-col gap-1 text-sm md:mt-auto md:pt-6">
+            <a
+              v-if="project.link"
+              :href="project.link.href"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link-underline w-fit font-medium text-accent"
+            >
+              {{ project.link.label }} ↗
+            </a>
+            <span v-if="project.status" class="text-xs text-muted-foreground">{{ project.status }}</span>
+          </div>
+        </div>
+
+        <div>
+          <p class="max-w-2xl text-lg leading-snug text-pretty">{{ project.summary }}</p>
+
+          <ul class="mt-5 max-w-2xl space-y-2.5">
+            <li
+              v-for="detail in project.details"
+              :key="detail"
+              class="grid grid-cols-[0.875rem_1fr] text-[15px] leading-relaxed text-muted-foreground"
+            >
+              <span aria-hidden="true" class="text-border">–</span>
+              <span>{{ detail }}</span>
+            </li>
+          </ul>
+
+          <p class="mt-6 font-mono text-xs leading-relaxed text-muted-foreground">
+            {{ project.stack.join(' / ') }}
+          </p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="mt-16 grid gap-6 md:grid-cols-[15rem_1fr] md:gap-10">
+      <div>
+        <h3 class="text-sm font-semibold">At PT Railink</h3>
+        <p class="mt-1 text-sm text-muted-foreground">Internal, not public</p>
       </div>
-      <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-10">Things I've Built</h2>
-
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        <Card
-          v-for="project in projects"
-          :key="project.name"
-          class="group relative overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1.5"
-        >
-          <!-- Top glow line -->
-          <div class="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-
-          <CardHeader>
-            <!-- Confidential badge -->
-            <div class="flex items-center gap-1.5 mb-3">
-              <Badge variant="outline" class="text-[#ff8c42] border-[#ff8c42]/20 bg-[#ff8c42]/8 gap-1 text-[10px] font-mono tracking-wider">
-                <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                INTERNAL
-              </Badge>
-            </div>
-
-            <!-- Icon -->
-            <div class="w-12 h-12 rounded-xl bg-primary/5 border flex items-center justify-center font-mono text-xs font-bold text-primary mb-3">
-              {{ project.icon }}
-            </div>
-
-            <h3 class="text-base font-bold">{{ project.name }}</h3>
-            <span class="font-mono text-[11px] text-muted-foreground uppercase tracking-wider">{{ project.subtitle }}</span>
-          </CardHeader>
-
-          <CardContent>
-            <p class="text-sm text-muted-foreground leading-relaxed mb-4">
-              {{ project.desc }}
-            </p>
-
-            <!-- Tags -->
-            <div class="flex flex-wrap gap-1.5 mb-4">
-              <Badge v-for="tag in project.tags" :key="tag" variant="secondary" class="font-mono text-[10px] font-normal">
-                {{ tag }}
-              </Badge>
-            </div>
-
-            <!-- NDA note -->
-            <Separator />
-            <p class="font-mono text-[11px] text-muted-foreground mt-3 leading-relaxed">
-              Details under NDA — available to discuss in interviews.
-            </p>
-          </CardContent>
-        </Card>
-      </div>
-
-      <!-- Footer note -->
-      <div class="mt-8 p-5 border border-dashed rounded-xl text-center text-sm text-muted-foreground leading-relaxed bg-card">
-        <span class="font-medium text-foreground">These projects were built for an enterprise client.</span><br />
-        Project names and specific details have been redacted for confidentiality. Happy to walk through architecture and implementation in person.
-      </div>
+      <dl class="grid gap-x-8 gap-y-5 sm:grid-cols-3">
+        <div v-for="item in workProjects" :key="item.name">
+          <dt class="text-[15px] font-medium">{{ item.name }}</dt>
+          <dd class="mt-1 text-sm leading-relaxed text-muted-foreground">{{ item.desc }}</dd>
+        </div>
+      </dl>
     </div>
   </section>
 </template>

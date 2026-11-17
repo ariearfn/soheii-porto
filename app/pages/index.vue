@@ -7,12 +7,13 @@ useHead({
 <template>
   <div class="min-h-screen bg-background">
     <SectionsNavbar />
-    <SectionsHero />
-    <SectionsAbout />
-    <SectionsExperience />
-    <SectionsProjects />
-    <SectionsExpertise />
-    <SectionsEducation />
+    <main>
+      <SectionsHero />
+      <SectionsProjects />
+      <SectionsExperience />
+      <SectionsEducation />
+      <SectionsAbout />
+    </main>
     <SectionsFooter />
   </div>
 </template>

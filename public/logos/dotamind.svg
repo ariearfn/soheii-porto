@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <title>DotaMind</title>
+  <rect width="64" height="64" rx="14" fill="#0E0F12"/>
+  <g transform="translate(2.56 2.56) scale(.92)">
+  <path d="M6 32C14 19 23 13 32 13s18 6 26 19c-8 13-17 19-26 19S14 45 6 32Z" stroke="#ECE7DC" stroke-width="5" stroke-linejoin="round"/>
+  <clipPath id="dm-pupil"><circle cx="32" cy="32" r="10.5"/></clipPath>
+  <g clip-path="url(#dm-pupil)">
+    <path d="M18 18 46 46H18Z" fill="#3DBE8B"/>
+    <path d="M18 18H46V46Z" fill="#E5533D"/>
+    <path d="M18 18 46 46" stroke="#0E0F12" stroke-width="2.5"/>
+  </g>
+  </g>
+</svg>
