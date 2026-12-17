@@ -26,7 +26,7 @@ const skills = [
           </p>
           <p class="text-muted-foreground">
             Away from the keyboard I run long distances, on roads and trails. This year I ran the half marathon
-            at both Jakim 2026 and JRF 2026, and the 30K at SLU 2026 is next on the calendar.
+            at both Jakim 2026 and JRF 2026, then the 30K at SLU 2026. Next on the calendar is the half marathon at BFI Run 2027.
           </p>
           <p class="text-muted-foreground">
             I also watch F1, follow the Premier League, and lose more Dota games than DotaMind would like.

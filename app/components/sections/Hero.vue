@@ -9,11 +9,11 @@
     </h1>
 
     <p class="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground">
-      By day that's ticketing, sign-in and operations tools at PT Railink. On my own time it's
+      By day that's ticketing, web app systems, and operational tools at PT Railink. On my own time it's
       products like <a href="#pulse" class="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground">Pulse</a>,
       <a href="#koshub" class="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground">KosHub</a> and
       <a href="#procura" class="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground">Procura</a>,
-      which I take from the database to the deploy script. Mostly Nuxt and Vue, for five years now.
+      which I take from the database to the deploy script. Mostly Nuxt and Coffee, for five years now.
     </p>
 
     <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
