@@ -23,7 +23,8 @@ interface StravaStats {
 }
 
 export interface RunningStats {
-  week: { km: number; runs: number }
+  /** null when the token lacks the activity:read scope */
+  week: { km: number; runs: number } | null
   year: { km: number; runs: number }
   allTime: { km: number; runs: number }
   updatedAt: string
@@ -75,17 +76,23 @@ export default defineCachedEventHandler(
     }
 
     const [activities, stats] = await Promise.all([
+      // Listing activities needs the activity:read scope; totals don't.
       $fetch<StravaActivity[]>(`${api}/athlete/activities`, {
         headers,
         query: { after: startOfWeekJakarta(), per_page: 100 },
+      }).catch((error) => {
+        if (error?.statusCode === 401) return null
+        throw error
       }),
       $fetch<StravaStats>(`${api}/athletes/${athleteId}/stats`, { headers }),
     ])
 
-    const weekRuns = activities.filter((a) => RUN_TYPES.has(a.sport_type))
+    const weekRuns = activities?.filter((a) => RUN_TYPES.has(a.sport_type))
 
     return {
-      week: { km: toKm(weekRuns.reduce((sum, a) => sum + a.distance, 0)), runs: weekRuns.length },
+      week: weekRuns
+        ? { km: toKm(weekRuns.reduce((sum, a) => sum + a.distance, 0)), runs: weekRuns.length }
+        : null,
       year: { km: toKm(stats.ytd_run_totals.distance), runs: stats.ytd_run_totals.count },
       allTime: { km: toKm(stats.all_run_totals.distance), runs: stats.all_run_totals.count },
       updatedAt: new Date().toISOString(),

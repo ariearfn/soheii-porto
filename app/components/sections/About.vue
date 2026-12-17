@@ -59,7 +59,7 @@ const formatKm = (km: number) => `${km.toLocaleString('en-US', { maximumFraction
           </div>
           <dl class="mt-4 grid grid-cols-2 gap-x-8 gap-y-5 sm:grid-cols-3">
             <template v-if="running">
-              <div>
+              <div v-if="running.week">
                 <dt class="text-[13px] text-muted-foreground">This week</dt>
                 <dd class="mt-1 text-xl font-semibold tabular-nums">{{ formatKm(running.week.km) }}</dd>
                 <dd class="text-[13px] text-muted-foreground">{{ running.week.runs }} {{ running.week.runs === 1 ? 'run' : 'runs' }}</dd>
