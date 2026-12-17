@@ -45,6 +45,9 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     anthropicApiKey: process.env.ANTHROPIC_API_KEY ?? '',
+    stravaClientId: process.env.STRAVA_CLIENT_ID ?? '',
+    stravaClientSecret: process.env.STRAVA_CLIENT_SECRET ?? '',
+    stravaRefreshToken: process.env.STRAVA_REFRESH_TOKEN ?? '',
   },
 
   compatibilityDate: '2025-07-15',

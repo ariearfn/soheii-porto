@@ -5,6 +5,18 @@ const skills = [
   { group: 'Shipping', items: ['Docker Compose', 'Caddy', 'Linux VPS', 'Vercel', 'Git'] },
   { group: 'Also', items: ['React Native', 'Vuetify', 'WordPress'] },
 ]
+
+// Strava's API has no all-time PR endpoint, so personal bests live here.
+// Update them after a new PR.
+const personalBests = [
+  { label: '5K PB', time: '26:28' },
+  { label: '10K PB', time: '57:26' },
+  { label: 'Half marathon PB', time: '2:22:04' },
+]
+
+const { data: running } = useFetch('/api/running', { lazy: true, server: false })
+
+const formatKm = (km: number) => `${km.toLocaleString('en-US', { maximumFractionDigits: 1 })} km`
 </script>
 
 <template>
@@ -31,6 +43,43 @@ const skills = [
           <p class="text-muted-foreground">
             I also watch F1, follow the Premier League, and lose more Dota games than DotaMind would like.
           </p>
+        </div>
+
+        <div class="mt-10 border-t border-border pt-6">
+          <div class="flex items-baseline justify-between gap-4">
+            <h3 class="font-mono text-xs text-muted-foreground">Running</h3>
+            <a
+              href="https://www.strava.com/athletes/90366232"
+              target="_blank"
+              rel="noopener"
+              class="font-mono text-xs text-muted-foreground underline decoration-border underline-offset-4 hover:text-foreground"
+            >
+              {{ running ? 'Live from Strava ↗' : 'Strava ↗' }}
+            </a>
+          </div>
+          <dl class="mt-4 grid grid-cols-2 gap-x-8 gap-y-5 sm:grid-cols-3">
+            <template v-if="running">
+              <div>
+                <dt class="text-[13px] text-muted-foreground">This week</dt>
+                <dd class="mt-1 text-xl font-semibold tabular-nums">{{ formatKm(running.week.km) }}</dd>
+                <dd class="text-[13px] text-muted-foreground">{{ running.week.runs }} {{ running.week.runs === 1 ? 'run' : 'runs' }}</dd>
+              </div>
+              <div>
+                <dt class="text-[13px] text-muted-foreground">This year</dt>
+                <dd class="mt-1 text-xl font-semibold tabular-nums">{{ formatKm(running.year.km) }}</dd>
+                <dd class="text-[13px] text-muted-foreground">{{ running.year.runs }} runs</dd>
+              </div>
+              <div>
+                <dt class="text-[13px] text-muted-foreground">All time</dt>
+                <dd class="mt-1 text-xl font-semibold tabular-nums">{{ formatKm(running.allTime.km) }}</dd>
+                <dd class="text-[13px] text-muted-foreground">{{ running.allTime.runs }} runs</dd>
+              </div>
+            </template>
+            <div v-for="pb in personalBests" :key="pb.label">
+              <dt class="text-[13px] text-muted-foreground">{{ pb.label }}</dt>
+              <dd class="mt-1 text-xl font-semibold tabular-nums">{{ pb.time }}</dd>
+            </div>
+          </dl>
         </div>
 
         <dl class="mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-2">
