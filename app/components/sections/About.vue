@@ -6,15 +6,30 @@ const skills = [
   { group: 'Also', items: ['React Native', 'Vuetify', 'WordPress'] },
 ]
 
-// Strava's API has no all-time PR endpoint, so personal bests live here.
-// Update them after a new PR.
-const personalBests = [
-  { label: '5K PB', time: '26:28' },
-  { label: '10K PB', time: '57:26' },
-  { label: 'Half marathon PB', time: '2:22:04' },
+// Fallback PBs, shown until /api/running-pbs answers or if Strava is down.
+const fallbackPbs = { '5k': 1588, '10k': 3446, half: 8524 } as Record<string, number>
+const pbLabels = [
+  { key: '5k', label: '5K PB' },
+  { key: '10k', label: '10K PB' },
+  { key: 'half', label: 'Half marathon PB' },
 ]
 
 const { data: running } = useFetch('/api/running', { lazy: true, server: false })
+const { data: livePbs } = useFetch('/api/running-pbs', { lazy: true, server: false })
+
+const personalBests = computed(() =>
+  pbLabels.map(({ key, label }) => {
+    const live = livePbs.value?.pbs.find((pb) => pb.key === key)
+    return { key, label, seconds: live?.seconds ?? fallbackPbs[key]!, activityId: live?.activityId }
+  }),
+)
+
+const formatTime = (total: number) => {
+  const h = Math.floor(total / 3600)
+  const m = Math.floor((total % 3600) / 60)
+  const s = String(total % 60).padStart(2, '0')
+  return h ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`
+}
 
 const formatKm = (km: number) => `${km.toLocaleString('en-US', { maximumFractionDigits: 1 })} km`
 </script>
@@ -75,9 +90,18 @@ const formatKm = (km: number) => `${km.toLocaleString('en-US', { maximumFraction
                 <dd class="text-[13px] text-muted-foreground">{{ running.allTime.runs }} runs</dd>
               </div>
             </template>
-            <div v-for="pb in personalBests" :key="pb.label">
+            <div v-for="pb in personalBests" :key="pb.key">
               <dt class="text-[13px] text-muted-foreground">{{ pb.label }}</dt>
-              <dd class="mt-1 text-xl font-semibold tabular-nums">{{ pb.time }}</dd>
+              <dd class="mt-1 text-xl font-semibold tabular-nums">
+                <a
+                  v-if="pb.activityId"
+                  :href="`https://www.strava.com/activities/${pb.activityId}`"
+                  target="_blank"
+                  rel="noopener"
+                  class="hover:underline hover:decoration-border hover:underline-offset-4"
+                >{{ formatTime(pb.seconds) }}</a>
+                <template v-else>{{ formatTime(pb.seconds) }}</template>
+              </dd>
             </div>
           </dl>
         </div>

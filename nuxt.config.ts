@@ -53,5 +53,10 @@ export default defineNuxtConfig({
     stravaRefreshToken: process.env.STRAVA_REFRESH_TOKEN ?? '',
   },
 
+  nitro: {
+    // The PB lookup can take ~15s on a cold cache while it walks Strava activities.
+    vercel: { functions: { maxDuration: 60 } },
+  },
+
   compatibilityDate: '2025-07-15',
 });
